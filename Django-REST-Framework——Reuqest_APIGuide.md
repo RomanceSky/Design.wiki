@@ -177,9 +177,21 @@ class Group(models.Model):
 
 get请求——list——response——request.query_params.get('url中的数据')，get请求数据是写在url中的
 测试结果
+
 [图1](https://note.youdao.com/yws/res/32038/WEBRESOURCE5d06820c22081623783372ea04033d9a)
 [图2](https://note.youdao.com/yws/res/32040/WEBRESOURCEb97d6797dd1e7f5e48dc2aca8c1ae9e7)
 [图](https://note.youdao.com/yws/res/32040/WEBRESOURCEb97d6797dd1e7f5e48dc2aca8c1ae9e7)
+
 post请求，表单输入数据——create方法——request(request.data.get('获取表单输入的数据如name'))
 [图3](https://note.youdao.com/yws/res/32042/WEBRESOURCEe20581d2347f1c95e079701dd900d6fe)
 [图4](https://note.youdao.com/yws/res/32043/WEBRESOURCE01142b27afc72ed1af187763157b7a0a)
+
+可以看到post请求时，返回的字典{name:'None'}
+
+因为
+```    
+user_id = request.query_params.get('name')
+print(dict(name=user_id))
+
+获取的是get请求url中的数据，post请求时涉及到的只是表单的数据
+```
