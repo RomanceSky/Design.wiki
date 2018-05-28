@@ -1,3 +1,5 @@
+第三方包
+
 Django-Rest-Knox[网址](http://james1345.github.io/django-rest-knox/installation/)
 
 DRF令牌限制为每个用户一个。这并不利于从多个设备安全地签名，因为令牌是共享的。它还要求在需要服务器端注销时将所有设备注销(即删除令牌)。
@@ -14,3 +16,4 @@ DRF标记跟踪它们的创建时间，但是没有内置的令牌机制。Knox�
 
 不与rest_framework.authtoken同时使用
 
+Using WhiteNoise with Django
