@@ -17,3 +17,6 @@ DRF标记跟踪它们的创建时间，但是没有内置的令牌机制。Knox�
 不与rest_framework.authtoken同时使用
 
 Using WhiteNoise with Django
+
+
+http://django-rest-framework-json-api.readthedocs.io/en/stable/usage.html#working-with-polymorphic-resources
