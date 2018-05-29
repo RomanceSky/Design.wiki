@@ -89,3 +89,31 @@ def example_view(request, format=None):
 注意:当您通过类属性或decorator设置新的权限类时，您将告诉视图忽略设置中设置的默认列表 settings.py文件。
 [图](https://note.youdao.com/yws/res/32049/WEBRESOURCEf464f5cf41207daa9588e734dd4aa863)
 
+这个权限级别连接到Django的标准django.contrib.auth model permissions权限。
+
+此权限必须只应用于具有.queryset属性集的视图。
+
+只有在用户**经过身份验证并具有相应的模型权限**时，才会授予授权。
+
+POST请求要求用户在模型上有添加权限。
+
+PUT和PATCH请求要求用户在模型上拥有更改权限。
+
+删除请求要求用户在模型上拥有删除权限。
+
+还可以重写默认行为以支持自定义模型权限。
+
+例如，您可能想要包含一个获取请求的视图模型权限。
+
+要使用**自定义模型权限**，请覆盖DjangoModelPermissions并设置.perms_map属性
+
+Using with views that do not include a queryset attribute.
+如果您使用这个权限，使用一个覆盖了get_queryset()方法的视图，那么视图上可能不会有一个queryset属性。
+
+在本例中，我们建议使用sentinel queryset标记视图，以便该类可以确定所需的权限。例如:
+
+```
+queryset = User.objects.none()  # Required for DjangoModelPermissions
+```
+DjangoModelPermissionsOrAnonReadOnly
+
