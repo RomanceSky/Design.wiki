@@ -47,3 +47,38 @@ http://127.0.0.1:8000/api/v1/accounts/5/users/1
     "name": "JUN"
 }
 ```
+进一步语法分析之instance
+```
+
+class UserViewSet(viewsets.ModelViewSet):
+    """
+    This viewset automatically provides `list` and `detail` actions.
+    """
+    queryset = MyUsers.objects.all()
+    serializer_class = MyUsersSerializer
+    def retrieve(self, request, *args, **kwargs):
+        print(kwargs['id'])
+        myusers = get_object_or_404(self.get_queryset(), id=kwargs['id'])
+        name = MyUsers.objects.get(id=kwargs['id'])
+        serializer = MyUsersSerializer(myusers)
+        # return Response(dict(data=(serializer.data), name=name.name.upper()))
+        print(type(MyUsersSerializer(instance=name)))
+        return Response(MyUsersSerializer(instance=name).data)
+```
+访问url
+http://127.0.0.1:8000/api/v1/accounts/5/users/1
+结果
+```
+5
+<class 'accounts.serializers.MyUsersSerializer'>
+{
+    "id": 5,
+    "name": "jun",
+    "email": "1171029921@qq.com",
+    "url": "http://www.baidu.com",
+    "groups": 1,
+    "myusers": "第一个群组"
+}
+
+```
+
