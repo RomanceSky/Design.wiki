@@ -24,6 +24,13 @@ REST框架权限也支持对象级别的许可。——————实例
 当调用.get_object()时，对象级别权限由REST框架的通用视图运行。与视图级别的权限一样，也有例外。如果用户不被允许对给定对象采取行动，则将引发PermissionDenied异常。
 
 如果您正在编写自己的视图并希望强制执行对象级别的权限，或者如果您在泛型视图上重写get_object方法，那么您将需要在您检索对象的时候，在视图上显式地调用.check_object_permissions(request, obj)方法。
+```
+def get_object(self):
+    obj = get_object_or_404(self.get_queryset(), pk=self.kwargs["pk"])
+    self.check_object_permissions(self.request, obj)
+    return obj
+
+```
 
 这将提高PermissionDenied或NotAuthenticated异常，或者如果视图具有适当的权限，就返回。
 
@@ -40,5 +47,45 @@ REST framework 的通用列表视图的默认行为是从模型管理器返回�
 
 （2）管理器类中添加额外的方法，帮我们操作模型类对应的数据表
 
+Limitations of object level permissions
+由于性能原因，在返回一个对象列表时，泛型视图不会自动将对象级别的权限应用到queryset中的每个实例。
 
+通常，当您使用对象级别的权限时，您还需要适当地**过滤queryset**，以确保用户只对允许查看的实例有可见性。
+
+Setting the permission policy
+您还可以使用APIView类的视图，在每个视图或每个视图的基础上设置身份验证策略。
+设置身份验证策略的两种方法：
+第一种：
+using the APIView class-based views.
+```
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+class ExampleView(APIView):
+    permission_classes = (IsAuthenticated,)
+
+    def get(self, request, format=None):
+        content = {
+            'status': 'request was permitted'
+        }
+        return Response(content)
+```
+第二种
+ using the @api_view decorator with function based views.
+```
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
+@api_view(['GET'])
+@permission_classes((IsAuthenticated, ))
+def example_view(request, format=None):
+    content = {
+        'status': 'request was permitted'
+    }
+    return Response(content)
+```
+注意:当您通过类属性或decorator设置新的权限类时，您将告诉视图忽略设置中设置的默认列表 settings.py文件。
+[图](https://note.youdao.com/yws/res/32049/WEBRESOURCEf464f5cf41207daa9588e734dd4aa863)
 
