@@ -399,3 +399,5 @@ def admin_permissions(self, actions):
     def get_permissions(self):
         return self.admin_permissions(('update', 'list', 'retrieve'))
 ```
+
+http://www.iplaypy.com/wenda/wd13971.html
