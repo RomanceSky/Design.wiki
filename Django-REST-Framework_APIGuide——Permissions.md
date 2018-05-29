@@ -149,4 +149,58 @@ else:
     # Check permissions for write request
 ```
 
-[权限的第三方包](https://note.youdao.com/yws/res/32051/WEBRESOURCE8da571fd65a8b117dc71aa8429a764c8)
+注意:
+只有当viewlevel has_permission检查已经通过时，实例级has_object_permission方法才会被调用。
+还要注意，为了运行实例级检查，视图代码应该显式地调用.check_object_permissions(request, obj)。
+如果您使用的是通用视图，那么默认情况下将为您处理。(基于功能的视图将需要显式地检查对象权限，从而提高对失败的PermissionDenied。)
+
+如果测试失败，自定义权限将会引发一个PermissionDenied的异常。
+要更改与异常相关的错误消息，请直接在您的自定义权限上实现message属性。
+否则将使用PermissionDenied中的default_detail属性。
+```
+from rest_framework import permissions
+
+class CustomerAccessPermission(permissions.BasePermission):
+    message = 'Adding customers not allowed.'
+
+    def has_permission(self, request, view):
+...
+```
+Examples
+下面是一个权限类的示例，该权限类检查传入请求的IP地址是否在黑名单上，如果IP被列入黑名单，则拒绝请求。
+
+除了全局权限之外，还可以对所有传入请求进行运行，也可以创建对象级权限，这些权限**只针对影响特定对象实例的操作**。
+例如:
+
+
+注意，泛型视图将检查适当的对象级别权限，但如果您正在编写自己的自定义视图，则需要确保**检查对象级别权限检查自己**。
+
+你可以通过称呼自己来做到这一点。
+
+一旦有了对象实例，就从self.check_object_permissions(request, obj)视图中获取。
+
+如果任何对象级别的权限检查失败，这个调用将会引发一个适当的APIException，否则就会返回。
+
+还要注意，泛型视图只会检查检索单个模型实例的视图的对象级权限。
+
+如果您需要对列表视图进行对象级过滤，则需要分别对queryset进行筛选。
+
+
+除了全局权限之外，还可以对所有传入请求进行运行，也可以创建对象级权限，这些权限只针对影响特定对象实例的操作。
+例如:
+
+对象级权限只允许对象的owner所有者编辑它。
+假设模型实例具有"owner"属性。
+
+
+注意，泛型视图将检查适当的对象级别权限，但如果您正在编写自己的自定义视图，则需要确保检查对象级别权限检查自己。你可以通过称呼自己来做到这一点。
+
+一旦有了对象实例，就从视图中获取self.check_object_permissions(request, obj)。
+
+如果任何对象级别的权限检查失败，这个调用将会引发一个适当的APIException，否则就会返回。
+
+还要注意，泛型视图只会检查检索单个模型实例的视图的对象级权限。
+
+如果您需要对列表视图进行对象级过滤，则需要分别对queryset进行筛选。
+
+
