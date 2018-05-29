@@ -377,3 +377,25 @@ class RetrieveUpdateDestroyAPIView(mixins.RetrieveModelMixin,
 
         return obj
 ```
+
+
+2、rest_framework/views.py
+```
+    def get_permissions(self):
+        """
+        Instantiates and returns the list of permissions that this view requires.
+        """
+        return [permission() for permission in self.permission_classes]
+```
+自定义权限
+```
+
+def admin_permissions(self, actions):
+    if self.action in actions:
+        self.permission_classes = [permissions.IsAuthenticated, ]
+    return super(self.__class_, self).get_permissions()
+
+重写
+    def get_permissions(self):
+        return self.admin_permissions(('update', 'list', 'retrieve'))
+```
