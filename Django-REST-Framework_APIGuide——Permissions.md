@@ -117,3 +117,37 @@ queryset = User.objects.none()  # Required for DjangoModelPermissions
 ```
 DjangoModelPermissionsOrAnonReadOnly
 
+DjangoObjectPermissions
+这个权限类连接到Django的标准对象权限框架，允许对模型进行每个对象的权限。
+
+为了使用这个权限类，您还需要添加一个支持对象级权限的权限后端，比如django-guardian。
+
+和DjangoModelPermissions一样，这个权限只能应用于具有.queryset属性或.get_queryset()方法的视图。只有当用户经过身份验证并具有相关的每个对象权限和相应的模型权限时，才会授予授权。
+
+POST请求要求用户在模型实例上拥有add权限。
+PUT和PATCH请求要求用户在模型实例上拥有更改权限。
+删除请求要求用户在模型实例上拥有删除权限。
+注意，DjangoObjectPermissions不需要django-guardian包，并且应该支持其他对象级别的支持。
+
+与DjangoModelPermissions一样，您可以通过覆盖DjangoObjectPermissions并设置.perms_map属性来使用自定义模型权限。详细信息请参考源代码。
+
+注意:如果您需要GET、HEAD和OPTIONS请求的对象级别视图权限，您还需要考虑添加DjangoObjectPermissionsFilter类，以确保列表端点只返回结果，包括用户拥有适当的视图权限的对象。
+
+Custom permissions
+
+要实现自定义权限，请重写BasePermission并实现以下方法中的任何一种或两种方法:
+.has_permission(self, request, view)
+.has_object_permission(self, request, view, obj)
+
+如果请求应该被授予访问权限，那么该方法应该返回True，否则将返回False。
+
+如果您需要测试一个请求是读操作还是写操作，那么您应该检查请求方法与常量SAFE_METHODS，这是一个包含“GET”、“OPTIONS”和“HEAD”的元组。例如:
+```
+if request.method in permissions.SAFE_METHODS:
+    # Check permissions for read-only request
+else:
+    # Check permissions for write request
+```
+
+
+
