@@ -11,7 +11,10 @@ return Response(dict(serializer.data).upper())
 改为
 return Response(dict((serializer.data).upper()))
 'ReturnDict' object has no attribute 'upper'
-
+return Response(dict((serializer.data), name.name.upper()))
+TypeError: dict expected at most 1 arguments, got 2
+return Response(dict((serializer.data), name.upper()))
+AttributeError: 'MyUsers' object has no attribute 'upper'
 ```
 正确的：
 ```
