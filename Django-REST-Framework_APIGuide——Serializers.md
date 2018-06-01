@@ -122,6 +122,12 @@ print(k)
 # ('created', datetime.datetime(2018, 6, 1, 2, 31, 54, 901793, tzinfo=<UTC>))])
 ```
 将一个流解析为Python原生的数据类型——将这些原生数据类型恢复到已验证数据的字典中
+反序列化时应该先运行 serializer.is_valid() 判断数据是否合法，serializer.is_valid(raise_exception=True) 会直接返回 400 信息。
+
+**保存实例**
+如果我们希望能够返回基于验证数据的完整对象实例，我们需要实现其中一个或全部实现.create()和update()方法。例如：
+
+
 
 
 3、序列化的方法
