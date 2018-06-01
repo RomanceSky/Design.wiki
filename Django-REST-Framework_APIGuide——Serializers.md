@@ -88,7 +88,39 @@ print(json)
 #
 ```
 反序列化对象
+```
+from rest_framework.renderers import  JSONRenderer
+from rest_framework.parsers import JSONParser
+from django.utils.six import BytesIO
 
+class Comment(object):
+    def __init__(self, email, content, created=None):
+        self.email = email
+        self.content = content
+        self.created = created or datetime.now()
+
+class CommentSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    content = serializers.CharField(max_length=200)
+    created = serializers.DateTimeField()
+
+comment = Comment('1111@qq.com', content='foo bar')
+serializer = CommentSerializer(comment)
+s = serializer.data
+json = JSONRenderer().render(s)
+
+stream = BytesIO(json)
+data = JSONParser().parse(stream)
+print(data)
+serializer = CommentSerializer(data=data)
+serializer.is_valid() # 将这些原生数据类型恢复到已验证数据的字典中
+k = serializer.validated_data
+print(k)
+# result
+# {'email': '1111@qq.com', 'content': 'foo bar', 'created': '2018-06-01T02:31:54.901793Z'}
+# OrderedDict([('email', '1111@qq.com'), ('content', 'foo bar'),
+# ('created', datetime.datetime(2018, 6, 1, 2, 31, 54, 901793, tzinfo=<UTC>))])
+```
 将一个流解析为Python原生的数据类型——将这些原生数据类型恢复到已验证数据的字典中
 
 
