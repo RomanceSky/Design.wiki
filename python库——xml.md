@@ -11,7 +11,7 @@ ElementTree级别：
 解析XML
 
 ```
-完整实例
+完整实例[解析XML]
 ```
 country_data.xml
 
@@ -91,7 +91,55 @@ country  country
  rank=1      rank=2
  year=2008   year=2008
 ```
+完整实例[查找元素]
+```
 
+def test():
+    tree = ET.parse('country_data.xml')
+    root = tree.getroot()
+    # root = ET.fromstring(root)
+    for neighbor in root.iter('neighbor'):
+        print(neighbor.attrib)
+    for country in root.findall('country'):
+        rank = country.find('rank').text
+        name = country.get('name')
+        print(name, rank)
+
+
+a = test()
+print(a)
+
+结果
+{'name': 'Austria', 'direction': 'E'}
+{'name': 'Switzerland', 'direction': 'W'}
+{'name': 'Malaysia', 'direction': 'N'}
+{'name': 'Costa Rica', 'direction': 'W'}
+{'name': 'Colombia', 'direction': 'E'}
+Liechtenstein 1
+Singapore 4
+Panama 68
+None
+{'name': 'Austria', 'direction': 'E'}
+{'name': 'Switzerland', 'direction': 'W'}
+{'name': 'Malaysia', 'direction': 'N'}
+{'name': 'Costa Rica', 'direction': 'W'}
+{'name': 'Colombia', 'direction': 'E'}
+Liechtenstein 1
+Singapore 4
+Panama 68
+None
+
+```
+完整实例【修改XML文件】
+```
+ElementTree提供了一种构建XML文档并将其写入文件的简单方法。
+ElementTree.write（）方法用于此目的。
+一旦创建，可以通过直接**更改其字段**（如Element.text），**添加和修改属性**（Element.set（）方法）以及**添加新的子元素**（例如使用Element.append（））来操作Element对象。）
+假设我们想为每个国家的等级添加一个等级，并将更新后的属性添加到rank元素中：>>> for root.iter（'rank'）中的排名：
+
+
+
+```
 
 PE8规范
 ```
