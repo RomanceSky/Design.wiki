@@ -278,6 +278,92 @@ Eric Idle
  |--> Commander Clement
 
 ```
+XPath支持
+此模块对查找树中的元素的XPath表达式提供了有限的支持。目标是支持缩写语法的一小部分;完整的XPath引擎超出了模块的范围。
+```
+
+Element类型是一种灵活的容器对象，用于在内存中存储结构化数据。
+
+［注意］xml.etree.ElementTree模块在应对恶意结构数据时显得并不安全。
+
+每个element对象都具有以下属性：
+
+　　1. tag：string对象，表示数据代表的种类。
+
+　　2. attrib：dictionary对象，表示附有的属性。
+
+　　3. text：string对象，表示element的内容。
+
+　　4. tail：string对象，表示element闭合之后的尾迹。
+
+　　5. 若干子元素（child elements）。
+完整实例
+import  xml.etree.ElementTree as ET
+
+country_data="""<?xml version="1.0"?>
+<data>
+    <country name="Liechtenstein">
+        <rank>1</rank>
+        <year>2008</year>
+        <gdppc>141100</gdppc>
+        <neighbor name="Austria" direction="E"/>
+        <neighbor name="Switzerland" direction="W"/>
+    </country>
+    <country name="Singapore">
+        <rank>4</rank>
+        <year>2011</year>
+        <gdppc>59900</gdppc>
+        <neighbor name="Malaysia" direction="N"/>
+    </country>
+    <country name="Panama">
+        <rank>68</rank>
+        <year>2011</year>
+        <gdppc>13600</gdppc>
+        <neighbor name="Costa Rica" direction="W"/>
+        <neighbor name="Colombia" direction="E"/>
+    </country>
+</data>"""
+root = ET.fromstring(country_data)
+a = root.find("body/p")
+b = root.findall(".")
+c = root.findall("./country/neighbor")
+d = root.findall(".//year/..[@name='Singapore']")
+e = root.findall(".//*[@name='Singapore']/year")
+f = root.findall(".//neighbor[2]")
+
+print(a)
+print(b)
+print(c)
+print(d)
+print(e)
+print(f)
+
+结果
+
+None
+[<Element 'data' at 0x106742f98>]
+(Desginenv) charolimdeMacBook-Air:accounts charolim$ python test_xml.py
+None
+[<Element 'data' at 0x1016dbf98>]
+[<Element 'neighbor' at 0x101be7d68>, <Element 'neighbor' at 0x101bfde58>, <Element 'neighbor' at 0x101c00048>, <Element 'neighbor' at 0x101c001d8>, <Element 'neighbor' at 0x101c00228>]
+[<Element 'country' at 0x101bfdea8>]
+[<Element 'year' at 0x101bfdf48>]
+[<Element 'neighbor' at 0x101bfde58>, <Element 'neighbor' at 0x101c00228>]
+```
+````
+
+问题：
+xml.etree.ElementTree.ParseError: XML or text declaration not at start of entity: line 2, column 0
+1、有空格
+country_data="""
+<?xml version="1.0"?>
+<data>...
+改为
+country_data="""<?xml version="1.0"?>
+<data>...
+```
+
+
 
 PE8规范
 ```
