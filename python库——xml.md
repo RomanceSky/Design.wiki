@@ -232,6 +232,53 @@ ET.dump(a)
 
 ```
 
+解析XML名称空间
+```
+country_data.xml
+<?xml version="1.0"?>
+<actors xmlns:fictional="http://characters.example.com"
+        xmlns="http://people.example.com">
+    <actor>
+        <name>John Cleese</name>
+        <fictional:character>Lancelot</fictional:character>
+        <fictional:character>Archie Leach</fictional:character>
+    </actor>
+    <actor>
+        <name>Eric Idle</name>
+        <fictional:character>Sir Robin</fictional:character>
+        <fictional:character>Gunther</fictional:character>
+        <fictional:character>Commander Clement</fictional:character>
+    </actor>
+
+
+text_xml.py
+import xml.etree.ElementTree as ET
+
+
+def test():
+    root = ET.parse('country_data.xml')
+    # root = tree.getroot()
+    # root = ET.fromstring(tree)
+    # prefix: sometag
+    for actor in root.findall('{http://people.example.com}actor'):
+        name = actor.find('{http://people.example.com}name')
+        print(name.text)
+        for char in actor.findall('{http://characters.example.com}character'):
+            print (' |-->', char.text)
+
+
+test()
+结果:
+John Cleese
+ |--> Lancelot
+ |--> Archie Leach
+Eric Idle
+ |--> Sir Robin
+ |--> Gunther
+ |--> Commander Clement
+
+```
+
 PE8规范
 ```
 1、别名大写
