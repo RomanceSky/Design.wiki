@@ -136,7 +136,98 @@ ElementTree提供了一种构建XML文档并将其写入文件的简单方法。
 ElementTree.write（）方法用于此目的。
 一旦创建，可以通过直接**更改其字段**（如Element.text），**添加和修改属性**（Element.set（）方法）以及**添加新的子元素**（例如使用Element.append（））来操作Element对象。）
 假设我们想为每个国家的等级添加一个等级，并将更新后的属性添加到rank元素中：>>> for root.iter（'rank'）中的排名：
+test_xml.py
+import xml.etree.ElementTree as ET
 
+
+def test():
+    tree = ET.parse('country_data.xml')
+    root = tree.getroot()
+    # root = ET.fromstring(root)
+    for rank in root.iter('rank'):
+        new_rank = int(rank.text) + 1
+        rank.text = str(new_rank)
+        rank.set('updated', 'yes')
+    s=tree.write('output.xml')
+    print(s)
+a = test()
+print(a)
+
+a = ET.Element('a')
+
+输出的output.xml
+<data>
+    <country name="Liechtenstein">
+        <rank updated="yes">2</rank>
+        <year>2008</year>
+        <gdppc>141100</gdppc>
+        <neighbor direction="E" name="Austria" />
+        <neighbor direction="W" name="Switzerland" />
+    </country>
+    <country name="Singapore">
+        <rank updated="yes">5</rank>
+        <year>2011</year>
+        <gdppc>59900</gdppc>
+        <neighbor direction="N" name="Malaysia" />
+    </country>
+    <country name="Panama">
+        <rank updated="yes">69</rank>
+        <year>2011</year>
+        <gdppc>13600</gdppc>
+        <neighbor direction="W" name="Costa Rica" />
+        <neighbor direction="E" name="Colombia" />
+    </country>
+</data>
+
+Element.remove():
+我们可以使用elelement .remove()删除元素。假设我们要去除所有排名高于50的国家:
+test_xml.py
+import xml.etree.ElementTree as ET
+
+
+def test():
+    tree = ET.parse('country_data.xml')
+    root = tree.getroot()
+    for country in root.findall('country'):
+        rank = int(country.find('rank').text)
+        if rank > 50:
+            root.remove(country)
+        tree.write('output.xml')
+a = test()
+print(a)
+
+a = ET.Element('a')
+output.xml
+<data>
+    <country name="Liechtenstein">
+        <rank>1</rank>
+        <year>2008</year>
+        <gdppc>141100</gdppc>
+        <neighbor direction="E" name="Austria" />
+        <neighbor direction="W" name="Switzerland" />
+    </country>
+    <country name="Singapore">
+        <rank>4</rank>
+        <year>2011</year>
+        <gdppc>59900</gdppc>
+        <neighbor direction="N" name="Malaysia" />
+    </country>
+    </data>
+
+
+
+```
+Building XML documents
+```
+SubElement() 
+a = ET.Element('a')
+# ET.Element创建一个根节点，标签为a
+b = ET.SubElement(a, 'b')
+# ET.SubElement在根节点a下建立子节点
+c = ET.SubElement(a, 'c')
+d = ET.SubElement(c, 'd')
+ET.dump(a)
+# 序列化
 
 
 ```
@@ -148,3 +239,6 @@ PE8规范
 
 
 ```
+dump函数：http://python3-cookbook-personal.readthedocs.io/zh_CN/latest/c06/p02_read-write_json_data.html
+http://www.runoob.com/python/python-json.html
+https://www.liaoxuefeng.com/wiki/001374738125095c955c1e6d8bb493182103fac9270762a000/00138683221577998e407bb309542d9b6a68d9276bc3dbe000
