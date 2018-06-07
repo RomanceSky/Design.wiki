@@ -42,3 +42,5 @@ REST框架中的Token认证不像Session认证一样，它是没有办法设置�
 
 
 ```
+
+【参考博客http://www.kennethlange.com/posts/Boost-Your-REST-API-with-HTTP-Caching.html】
