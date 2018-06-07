@@ -50,3 +50,6 @@ QodeCore:
     # catch all others because of how history is handled by react router - cache this page because it will never change
     url(r'', cache_page(settings.PAGE_CACHE_SECONDS)(base_views.IndexView.as_view()), name='index'),
 ]
+
+
+【https://nicolaiarocci.com/how-to-add-a-je-suis-charlie-header-to-api-responses/】
