@@ -8,3 +8,5 @@ https://zhuanlan.zhihu.com/p/33546988
 更新token
 https://stackoverflow.com/questions/14567586/token-authentication-for-restful-api-should-the-token-be-periodically-changed/15380732#15380732
 http://haiyang.me/read.php?key=505
+http://www.cnblogs.com/hello-/articles/9090643.html
+https://www.cnblogs.com/brad1994/archive/2017/04/10/6691106.html
