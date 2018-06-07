@@ -7,3 +7,4 @@ https://cloud.tencent.com/developer/article/1097993
 https://zhuanlan.zhihu.com/p/33546988
 更新token
 https://stackoverflow.com/questions/14567586/token-authentication-for-restful-api-should-the-token-be-periodically-changed/15380732#15380732
+http://haiyang.me/read.php?key=505
