@@ -45,3 +45,8 @@ REST框架中的Token认证不像Session认证一样，它是没有办法设置�
 
 【参考博客http://www.kennethlange.com/posts/Boost-Your-REST-API-with-HTTP-Caching.html】
 https://stackoverflow.com/questions/2095520/fighting-client-side-caching-in-django
+QodeCore:
+
+    # catch all others because of how history is handled by react router - cache this page because it will never change
+    url(r'', cache_page(settings.PAGE_CACHE_SECONDS)(base_views.IndexView.as_view()), name='index'),
+]
